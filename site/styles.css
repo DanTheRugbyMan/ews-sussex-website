@@ -289,3 +289,31 @@ legend{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-botto
 .hero-rating{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;white-space:nowrap;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none}
 .hero-rating .stars{color:var(--quote);letter-spacing:2px;font-size:1.05rem}
 .hero-rating:hover{background:rgba(255,255,255,.18)}
+
+/* blog */
+.post-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.post-grid{grid-template-columns:minmax(0,1fr)}}
+.post-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white);color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s;min-width:0}
+.post-card:hover{border-color:var(--leaf);box-shadow:0 14px 30px -18px rgba(21,38,28,.4)}
+.post-card-img{display:block;aspect-ratio:16/10;background:var(--chalk);overflow:hidden}
+.post-card-img img{display:block;width:100%;height:100%;object-fit:cover}
+.post-card-body{display:flex;flex-direction:column;gap:8px;padding:20px;flex:1}
+.post-card h3{color:var(--forest)}
+.post-card p{font-size:.95rem;color:var(--muted)}
+.post-card .more{margin-top:auto;font-weight:700;color:var(--forest)}
+.post-meta{font-size:.82rem;color:var(--muted);font-weight:600}
+.post-byline{color:#d8e8d8;font-size:.95rem}
+.post-byline a{color:#fff}
+.post-layout{display:grid;gap:48px;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+@media (max-width:900px){.post-layout{grid-template-columns:minmax(0,1fr)}}
+.post-aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:100px}
+@media (max-width:900px){.post-aside{position:static}}
+.post-body{font-size:1.07rem;line-height:1.7}
+.post-body h2{font-size:clamp(1.4rem,2.6vw,1.8rem);margin-top:18px;color:var(--forest)}
+.post-body h3{margin-top:8px;color:var(--forest)}
+.post-body ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.post-body blockquote{margin:0;padding:14px 20px;border-left:4px solid var(--leaf);background:var(--leaf-soft);border-radius:0 10px 10px 0}
+.post-fig{margin:0 0 8px}
+.post-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.post-fig figcaption{margin-top:8px;font-size:.88rem;color:var(--muted)}
