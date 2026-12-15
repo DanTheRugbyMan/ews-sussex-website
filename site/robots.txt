@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ews-sussex.co.uk/sitemap.xml

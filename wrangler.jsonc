@@ -1,0 +1,10 @@
+{
+  // Cloudflare settings for the EWS Sussex website.
+  // The website itself is the "site" folder. No build step is needed.
+  "name": "ews-sussex-website",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash"
+  }
+}
