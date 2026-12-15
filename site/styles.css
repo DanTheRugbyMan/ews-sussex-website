@@ -284,3 +284,6 @@ legend{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-botto
 .items figure{margin:0}
 .items img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .items figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;line-height:1.35}
+.hero-rating{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;white-space:nowrap;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none}
+.hero-rating .stars{color:var(--quote);letter-spacing:2px;font-size:1.05rem}
+.hero-rating:hover{background:rgba(255,255,255,.18)}
