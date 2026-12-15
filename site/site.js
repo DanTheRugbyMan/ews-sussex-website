@@ -103,12 +103,11 @@
       var dd = document.createElement("dd"); dd.textContent = v;
       dl.appendChild(dt); dl.appendChild(dd);
     });
-    var photos = fd.getAll("photos").filter(function (p) { return p && p.name; });
-    if (photos.length) {
-      var dt = document.createElement("dt"); dt.textContent = "Photos";
-      var dd = document.createElement("dd"); dd.textContent = photos.length + " attached";
-      dl.appendChild(dt); dl.appendChild(dd);
-    }
+    var lines = ["Quote request from the website"];
+    Object.keys(labels).forEach(function (k) { var v = fd.get(k); if (v) lines.push(labels[k] + ": " + v); });
+    var msg = lines.join("\n");
+    var wa = document.querySelector('a[href^="https://wa.me/"]');
+    var mail = document.querySelector('a[href^="mailto:"]');
 
     function finish(note) {
       form.hidden = true;
@@ -117,31 +116,37 @@
       done.scrollIntoView({ block: "start" });
       store("ews-qq", "{}");
     }
-
-    if (!endpoint) {
-      // No form service connected yet: hand the request over by WhatsApp or email instead.
-      var lines = ["Quote request from the website"];
-      Object.keys(labels).forEach(function (k) { var v = fd.get(k); if (v) lines.push(labels[k] + ": " + v); });
-      if (photos.length) lines.push("I have " + photos.length + " photo(s) to send.");
-      var msg = lines.join("\n");
-      var wa = document.querySelector('a[href^="https://wa.me/"]');
-      var mail = document.querySelector('a[href^="mailto:"]');
-      finish("One last step: tap a button below to send these details to us. Attach any photos in WhatsApp.");
-      done.querySelector("h2").textContent = "Almost done, please send this to us";
+    function buttons(waText, withMail) {
       var box = document.createElement("p"); box.className = "ctas";
-      if (wa) { var a = document.createElement("a"); a.className = "btn btn-green"; a.textContent = "Send on WhatsApp";
-        a.href = wa.getAttribute("href").split("?")[0] + "?text=" + encodeURIComponent(msg); box.appendChild(a); }
-      if (mail) { var m = document.createElement("a"); m.className = "btn btn-line"; m.textContent = "Send by email";
+      if (wa) { var a = document.createElement("a"); a.className = "btn btn-green"; a.textContent = waText;
+        a.href = wa.getAttribute("href").split("?")[0] + "?text=" + encodeURIComponent(withMail ? msg : "Hi, here are the photos for my quote request (" + (fd.get("name") || "") + ", " + (fd.get("postcode") || "") + ")."); box.appendChild(a); }
+      if (withMail && mail) { var m = document.createElement("a"); m.className = "btn btn-line"; m.textContent = "Send by email";
         m.href = mail.getAttribute("href").split("?")[0] + "?subject=" + encodeURIComponent("Quote request") + "&body=" + encodeURIComponent(msg); box.appendChild(m); }
       done.insertBefore(box, dl.nextSibling);
-      return;
     }
+    function handover() {
+      // No form service, or it failed: hand the request over by WhatsApp or email instead.
+      finish("One last step: tap a button below to send these details to us.");
+      done.querySelector("h2").textContent = "Almost done, please send this to us";
+      buttons("Send on WhatsApp", true);
+    }
+
+    if (!endpoint) { handover(); return; }
+    if (fd.get("botcheck")) return;
+
+    var data = {};
+    fd.forEach(function (v, k) { if (typeof v === "string" && v !== "") data[k] = v; });
+    data.subject = "Quote request: " + (fd.get("service") || "job") + ", " + (fd.get("postcode") || "") + " (" + (fd.get("name") || "") + ")";
     send.disabled = true; send.textContent = "Sending…";
-    fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); finish("We've got your request and will reply with a fixed price, usually the same day."); })
+    fetch(endpoint, { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json", Accept: "application/json" } })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
+      .then(function () {
+        finish("We've got your request and will reply with a fixed price, usually the same day. Got photos? Send them on WhatsApp and we'll match them to your request.");
+        buttons("Send photos on WhatsApp", false);
+      })
       .catch(function () {
         send.disabled = false; send.textContent = "Send my quote request";
-        err.textContent = "Your request didn't send. Please try again, or call or WhatsApp us instead.";
+        handover();
       });
   });
 
