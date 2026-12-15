@@ -119,7 +119,21 @@
     }
 
     if (!endpoint) {
-      finish("Preview only: this form isn't connected yet, so nothing was sent. On the live site your request goes straight to the EWS team.");
+      // No form service connected yet: hand the request over by WhatsApp or email instead.
+      var lines = ["Quote request from the website"];
+      Object.keys(labels).forEach(function (k) { var v = fd.get(k); if (v) lines.push(labels[k] + ": " + v); });
+      if (photos.length) lines.push("I have " + photos.length + " photo(s) to send.");
+      var msg = lines.join("\n");
+      var wa = document.querySelector('a[href^="https://wa.me/"]');
+      var mail = document.querySelector('a[href^="mailto:"]');
+      finish("One last step: tap a button below to send these details to us. Attach any photos in WhatsApp.");
+      done.querySelector("h2").textContent = "Almost done, please send this to us";
+      var box = document.createElement("p"); box.className = "ctas";
+      if (wa) { var a = document.createElement("a"); a.className = "btn btn-green"; a.textContent = "Send on WhatsApp";
+        a.href = wa.getAttribute("href").split("?")[0] + "?text=" + encodeURIComponent(msg); box.appendChild(a); }
+      if (mail) { var m = document.createElement("a"); m.className = "btn btn-line"; m.textContent = "Send by email";
+        m.href = mail.getAttribute("href").split("?")[0] + "?subject=" + encodeURIComponent("Quote request") + "&body=" + encodeURIComponent(msg); box.appendChild(m); }
+      done.insertBefore(box, dl.nextSibling);
       return;
     }
     send.disabled = true; send.textContent = "Sending…";
