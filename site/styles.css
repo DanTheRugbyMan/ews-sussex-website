@@ -317,3 +317,22 @@ legend{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-botto
 .post-fig{margin:0 0 8px}
 .post-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
 .post-fig figcaption{margin-top:8px;font-size:.88rem;color:var(--muted)}
+
+/* reviews: cards, summary and the all-reviews page */
+.review blockquote p{margin:0 0 .6em}.review blockquote p:last-child{margin:0}
+.review figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.review figcaption span{font-size:.8rem;color:var(--muted)}
+.reviews-more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rev-sum{display:flex;align-items:center;gap:14px;margin:18px 0 22px}
+.rev-sum strong{font-family:var(--display);font-size:3rem;line-height:1}
+.rev-sum div{display:flex;flex-direction:column;gap:2px}
+.rev-sum .stars{font-size:1.3rem}
+.rev-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.rev-filter button{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--white);color:var(--forest);cursor:pointer}
+.rev-filter button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--white)}
+.rev-list{columns:3 300px;column-gap:20px}
+.rev-list .review{break-inside:avoid;margin:0 0 20px;display:inline-flex;width:100%}
+.rev-list .review[hidden]{display:none}
+.rev-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+.review{margin:0}
+.grid.reviews{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
