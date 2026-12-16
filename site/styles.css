@@ -336,3 +336,4 @@ legend{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-botto
 .rev-note{font-size:.85rem;color:var(--muted);margin-top:8px}
 .review{margin:0}
 .grid.reviews{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.nav>a,.nav-group>button{white-space:nowrap}
