@@ -33,6 +33,21 @@
   });
 
   // Full quote form
+  // Reviews page: filter by service (all reviews stay in the HTML for search engines)
+  var rf = document.querySelector(".rev-filter");
+  if (rf) {
+    rf.hidden = false;
+    rf.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var f = b.getAttribute("data-f");
+      rf.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      document.querySelectorAll(".rev-list .review").forEach(function (r) {
+        r.hidden = !!f && (" " + r.getAttribute("data-svc") + " ").indexOf(" " + f + " ") < 0;
+      });
+    });
+  }
+
   var form = document.getElementById("quote-form");
   if (!form) return;
 
@@ -151,4 +166,5 @@
   });
 
   show(0);
+
 })();
