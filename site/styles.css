@@ -370,3 +370,5 @@ legend{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-botto
   .hero-art-desktop .hero-pic{display:none}
   .hero-art-desktop .wrap{padding-block:40px 48px}
 }
+.post-photo{margin:4px 0}
+.post-photo img{display:block;width:100%;height:auto;border-radius:12px}
