@@ -337,3 +337,36 @@ legend{font-family:var(--display);font-weight:700;font-size:1.15rem;margin-botto
 .review{margin:0}
 .grid.reviews{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .nav>a,.nav-group>button{white-space:nowrap}
+
+/* home hero with illustrated van (artwork by EWS). Text sits on the dark diagonal panel. */
+.hero-art{position:relative;overflow:hidden;background:#2e2620}
+.hero-art .wrap{position:relative;z-index:1;grid-template-columns:minmax(0,1fr);min-height:600px;padding-block:52px 60px}
+.hero-art .hero-copy{max-width:520px}
+.hero-art h1{font-size:clamp(2rem,3.2vw,2.55rem)}
+.hero-art .lede,.hero-art .hero-points{color:#e4ddd6}
+.hero-pic img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none}
+.qq-band{background:var(--chalk);border-bottom:1px solid var(--line)}
+.qq-band .wrap{padding-block:28px}
+.qq-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:start;gap:12px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);border:1px solid var(--line)}
+.qq-row h2,.qq-row p.small{grid-column:1/-1}
+.qq-row .btn{margin-top:auto;align-self:end}
+@media (min-width:1400px){.hero-art .wrap{min-height:clamp(600px,37.5vw,760px)}}
+@media (min-width:1100px) and (max-width:1399px){
+  .hero-art .wrap{min-height:540px;padding-block:44px 48px}
+  .hero-art .hero-copy{max-width:450px;gap:14px}
+  .hero-art h1{font-size:2.15rem}
+  .hero-art .lede{font-size:1rem}
+}
+@media (max-width:1099px){
+  .hero-art .wrap{min-height:0;padding-block:40px 28px}
+  .hero-art .hero-copy{max-width:none}
+  .hero-pic img{position:static;width:100%;height:auto}
+}
+@media (max-width:860px){.qq-row{grid-template-columns:minmax(0,1fr)}}
+/* live site: picture hero on computers only; phones/tablets keep the green hero */
+@media (max-width:1099px){
+  .hero-art-desktop{background:linear-gradient(135deg,#25332d 0%,var(--forest) 45%,#2f7a57 100%)}
+  .hero-art-desktop .lede,.hero-art-desktop .hero-points{color:#d8e8d8}
+  .hero-art-desktop .hero-pic{display:none}
+  .hero-art-desktop .wrap{padding-block:40px 48px}
+}
